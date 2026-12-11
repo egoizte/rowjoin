@@ -9,6 +9,8 @@ written in Rust with egui/eframe.
 - On Linux, the system packages that follow from the dependencies in `Cargo.toml`: `native-tls` needs OpenSSL, so install
   `libssl-dev` and `pkg-config` (for example `sudo apt install libssl-dev pkg-config`).
 - For the live database tests, Docker with the Compose plugin (see `docker/README.md`).
+- A recent Git: the repository uses SHA-256 object IDs. `git clone` picks the format up by itself, but tools built on
+  libgit2 and older Git versions may fail to open the repository.
 
 ## Build and run
 

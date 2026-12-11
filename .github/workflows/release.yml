@@ -16,7 +16,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: version
         name: Check the version
         run: |
@@ -43,11 +43,13 @@ jobs:
       DEBIAN_FRONTEND: noninteractive
       VERSION: ${{ needs.version.outputs.version }}
     steps:
+      # No git here on purpose: the repository uses SHA-256 object IDs, which the git of Ubuntu 22.04 handles poorly,
+      # and without git actions/checkout downloads the sources through the GitHub API instead
       - name: Install build dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends build-essential ca-certificates curl git libssl-dev pkg-config
-      - uses: actions/checkout@v4
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl libssl-dev pkg-config
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - uses: taiki-e/install-action@cargo-deb
@@ -60,7 +62,7 @@ jobs:
           tar -czf "dist/rowjoin-${VERSION}-linux-x86_64.tar.gz" -C pkg rowjoin LICENSE README.md
           cargo deb --no-build --deb-version "$VERSION"
           cp target/debian/*.deb dist/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: rowjoin-linux-x86_64
           path: dist/*
@@ -73,7 +75,7 @@ jobs:
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build
@@ -84,7 +86,7 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           Compress-Archive -Path target/release/rowjoin.exe, LICENSE, README.md `
             -DestinationPath "dist/rowjoin-$env:VERSION-windows-x86_64.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: rowjoin-windows-x86_64
           path: dist/*
@@ -97,7 +99,7 @@ jobs:
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build
@@ -107,7 +109,7 @@ jobs:
           mkdir -p dist pkg
           cp target/release/rowjoin LICENSE README.md pkg/
           tar -czf "dist/rowjoin-${VERSION}-macos-aarch64.tar.gz" -C pkg rowjoin LICENSE README.md
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: rowjoin-macos-aarch64
           path: dist/*
@@ -123,8 +125,8 @@ jobs:
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
@@ -150,7 +152,7 @@ jobs:
 
           `SHA256SUMS` lists the checksums of all files.
           EOF
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: RowJoin ${{ env.VERSION }}
           body_path: notes.md
