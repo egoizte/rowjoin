@@ -1,0 +1,120 @@
+# The standard RowJoin theme.
+# It is the base for the other themes: if a color is missing from another theme, it is taken from here.
+# That is why every key is set here: the file is a convenient template for your own theme.
+# The theme file format is described in README.md, section "Themes".
+
+name = "Standard"
+
+[light]
+panel = "#f7f8fa"
+editor = "#ffffff"
+border = "#ebecf0"
+input_border = "#c9ccd6"
+text = "#000000"
+weak = "#818594"
+disabled = "#b4b8bf"
+gutter = "#aeb3c2"
+hover = "#dfe1e5"
+selection = "#d4e2ff"
+accent = "#3574f0"
+caret_line = "#f5f8fe"
+stmt_box = "#bdb4f2"
+grid_line = "#ebecf0"
+row_sel = "#edf3ff"
+cell_sel = "#bdd3ff"
+grid_header = "#f0f2f5"
+cell_changed = "#dff2df"
+cell_deleted = "#fae8e9"        # editor + red 14%
+find_match = "#f6e8b5"          # editor + yellow 38%
+green = "#5fad65"
+red = "#db5860"
+orange = "#e69d2a"
+blue = "#3574f0"
+violet = "#955ae0"
+kw = "#0033b3"
+string = "#067d17"
+number = "#1750eb"
+comment = "#8c8c8c"
+func = "#00627a"
+ident = "#080808"
+qident = "#871094"
+widget = "#c9ccd6"
+widget_hover = "#aeb3c2"
+widget_active = "#9da2b0"
+icon = "#6c707e"
+on_accent = "#ffffff"
+conn_swatch = [
+    "#c9ccd6",
+    "#e55b5b",
+    "#f0923a",
+    "#e8c33c",
+    "#5fb865",
+    "#4a86f0",
+    "#9b6be8",
+]
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#fbe4e4",
+    "#fdecdc",
+    "#fdf6dc",
+    "#e7f5e6",
+    "#e6eefd",
+    "#f1e8fc",
+]
+
+[dark]
+panel = "#2b2d30"
+editor = "#1e1f22"
+border = "#393b40"
+input_border = "#4e5157"
+text = "#dfe1e5"
+weak = "#868a91"
+disabled = "#5a5d63"
+gutter = "#4b5059"
+hover = "#393b40"
+selection = "#2e436e"
+accent = "#3574f0"
+caret_line = "#26282e"
+stmt_box = "#5a558c"
+grid_line = "#33353a"
+row_sel = "#262f45"
+cell_sel = "#2e436e"
+grid_header = "#2b2d30"
+cell_changed = "#2a3d2e"
+cell_deleted = "#452e33"        # editor + red 20%
+find_match = "#5b502a"          # editor + yellow 30%
+green = "#5fb865"
+red = "#e06c75"
+orange = "#f2c55c"
+blue = "#548af7"
+violet = "#b189f5"
+kw = "#cf8e6d"
+string = "#6aab73"
+number = "#2aacb8"
+comment = "#7a7e85"
+func = "#56a8f5"
+ident = "#bcbec4"
+qident = "#c77dbb"
+widget = "#4e5157"
+widget_hover = "#5e6168"
+widget_active = "#6f737a"
+icon = "#ced0d6"
+on_accent = "#ffffff"
+conn_swatch = [
+    "#c9ccd6",
+    "#e55b5b",
+    "#f0923a",
+    "#e8c33c",
+    "#5fb865",
+    "#4a86f0",
+    "#9b6be8",
+]
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#4a2d30",
+    "#4a3728",
+    "#45402a",
+    "#2c3e2d",
+    "#2a3752",
+    "#3b2f4d",
+]

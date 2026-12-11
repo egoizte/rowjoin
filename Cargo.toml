@@ -1,0 +1,85 @@
+[package]
+name = "rowjoin"
+version = "1.0.0"
+edition = "2024"
+description = "Lightweight desktop database client for PostgreSQL, MySQL/MariaDB and SQLite"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/egoizte/rowjoin"
+keywords = ["database", "sql", "postgresql", "mysql", "sqlite"]
+categories = ["database", "gui"]
+
+[dependencies]
+# data import: reading Excel (xlsx, xls, xlsb, ods)
+calamine = "0.39.0"
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+dirs = "7.0.0"
+# data import: CSV encodings (Windows-1251, UTF-16); already in the dependency tree through calamine
+encoding_rs = "0.8.35"
+# persistence: eframe remembers the window position in its data directory, see src/window_state.rs
+eframe = { version = "0.37.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "persistence"] }
+egui = { version = "0.37.0", features = ["experimental", "monochrome_emoji_fonts", "serde"] }
+egui_extras = "0.37.0"
+fluent-bundle = "0.16.0"
+fluent-syntax = "0.12.0"
+futures-util = "0.3.34"
+# SSL client PEM key: PKCS#1 → PKCS#8 (Windows accepts only PKCS#8)
+base64 = "0.22.1"
+keyring = "4.2.0"
+mysql = { version = "28.0.4", default-features = false, features = ["default-rust", "native-tls"] }
+native-tls = "0.2.18"
+postgres-native-tls = "0.5.3"
+# main window HWND for the debug ROWJOIN_DESKTOP variable (src/vdesktop.rs); same version as eframe
+raw-window-handle = "0.6.2"
+# search in scripts and results (case, whole words, regular expressions); already in the dependency tree
+regex = "1.13.2"
+rfd = "0.18.0"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+rust_xlsxwriter = { version = "0.105", features = ["constant_memory"] }
+# SSH tunnel to the database server; cryptography on ring (aws-lc requires cmake and nasm at build time)
+russh = { version = "0.65.4", default-features = false, features = ["flate2", "rsa", "ring"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sys-locale = "0.3.2"
+tokio = { version = "1.54.1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tokio-postgres = "0.7.18"
+toml = "1.2.3"
+unic-langid = "0.9.6"
+
+# Linux: without these features eframe has no window backend (default-features = false turns them off)
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.37.0", default-features = false, features = ["wayland", "x11"] }
+
+[features]
+# Utility feature: window screenshot through EFRAME_SCREENSHOT_TO (for UI checks)
+screenshot = ["eframe/__screenshot"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[build-dependencies]
+winresource = "0.1.34"
+
+[dev-dependencies]
+# checking xlsx contents in export tests (the same zip as rust_xlsxwriter)
+zip = { version = "9", default-features = false, features = ["deflate"] }
+# checking the window state format against what eframe reads (src/window_state.rs)
+egui-winit = { version = "0.37.0", default-features = false, features = ["serde"] }
+
+[package.metadata.deb]
+maintainer = "RowJoin contributors"
+copyright = "RowJoin contributors"
+section = "database"
+priority = "optional"
+license-file = ["LICENSE", "0"]
+extended-description = "RowJoin provides a SQL editor, a database navigator, editable result grids and tools for importing and exporting data."
+depends = "$auto, ca-certificates, xdg-utils, libegl1, libgl1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, libwayland-egl1, libx11-xcb1, libxcursor1, libxi6, libxrender1, xdg-desktop-portal"
+recommends = "xdg-desktop-portal-gtk | xdg-desktop-portal-kde, zenity"
+assets = [
+    ["target/release/rowjoin", "usr/bin/", "755"],
+    ["packaging/linux/rowjoin.desktop", "usr/share/applications/", "644"],
+    ["assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/rowjoin.png", "644"],
+    ["assets/fonts/*.txt", "usr/share/doc/rowjoin/", "644"],
+]

@@ -1,0 +1,121 @@
+# Gruvbox (https://github.com/morhetz/gruvbox), medium contrast.
+# The light theme uses faded accent colors, the dark one uses bright ones, as in the original.
+# The theme file format is described in README.md, section "Themes".
+
+name = "Gruvbox"
+
+[light]
+panel = "#f2e5bc"               # bg0_s
+editor = "#fbf1c7"              # bg0
+border = "#ebdbb2"              # bg1
+input_border = "#d5c4a1"        # bg2
+text = "#3c3836"                # fg1
+weak = "#7c6f64"                # fg4
+disabled = "#a89984"            # bg4
+gutter = "#a89984"              # bg4
+hover = "#ebdbb2"               # bg1
+selection = "#d5c4a1"           # bg2
+accent = "#076678"              # blue
+caret_line = "#f3e6bd"          # bg0 + bg1 50%
+stmt_box = "#caa1a0"            # bg0 + purple 45%
+grid_line = "#ebdbb2"           # bg1
+row_sel = "#eae7c1"             # bg0 + blue 7%
+cell_sel = "#bccdb2"            # bg0 + blue 26%
+grid_header = "#f2e5bc"         # bg0_s
+cell_changed = "#e6dda9"        # bg0 + green 16%
+cell_deleted = "#eecfac"        # editor + red 14%
+find_match = "#e0c283"          # editor + yellow 38%
+green = "#79740e"               # green
+red = "#9d0006"                 # red
+orange = "#af3a03"              # orange
+blue = "#076678"                # blue
+violet = "#8f3f71"              # purple
+kw = "#9d0006"                  # red
+string = "#79740e"              # green
+number = "#8f3f71"              # purple
+comment = "#928374"             # gray
+func = "#427b58"                # aqua
+ident = "#3c3836"               # fg1
+qident = "#076678"              # blue
+widget = "#d5c4a1"              # bg2
+widget_hover = "#bdae93"        # bg3
+widget_active = "#a89984"       # bg4
+icon = "#665c54"                # fg3
+on_accent = "#fbf1c7"           # bg0
+conn_swatch = [
+    "#a89984",   # bg4
+    "#9d0006",   # red
+    "#af3a03",   # orange
+    "#b57614",   # yellow
+    "#79740e",   # green
+    "#076678",   # blue
+    "#8f3f71",   # purple
+]
+# bg0_s + color 14%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#e6c5a3",
+    "#e9cda2",
+    "#e9d5a4",
+    "#e1d5a4",
+    "#d1d3b2",
+    "#e4ceb2",
+]
+
+[dark]
+panel = "#1d2021"               # bg0_h
+editor = "#282828"              # bg0
+border = "#3c3836"              # bg1
+input_border = "#504945"        # bg2
+text = "#ebdbb2"                # fg1
+weak = "#a89984"                # fg4
+disabled = "#7c6f64"            # bg4
+gutter = "#7c6f64"              # bg4
+hover = "#3c3836"               # bg1
+selection = "#504945"           # bg2
+accent = "#83a598"              # blue
+caret_line = "#32302f"          # bg0 + bg1 50%
+stmt_box = "#6c4e56"            # bg0 + purple 40%
+grid_line = "#3c3836"           # bg1
+row_sel = "#323634"             # bg0 + blue 11%
+cell_sel = "#414b47"            # bg0 + blue 28%
+grid_header = "#1d2021"         # bg0_h
+cell_changed = "#424228"        # bg0 + green 18%
+cell_deleted = "#522f2a"        # editor + red 20%
+find_match = "#67552a"          # editor + yellow 30%
+green = "#b8bb26"               # green
+red = "#fb4934"                 # red
+orange = "#fe8019"              # orange
+blue = "#83a598"                # blue
+violet = "#d3869b"              # purple
+kw = "#fb4934"                  # red
+string = "#b8bb26"              # green
+number = "#d3869b"              # purple
+comment = "#928374"             # gray
+func = "#8ec07c"                # aqua
+ident = "#ebdbb2"               # fg1
+qident = "#83a598"              # blue
+widget = "#504945"              # bg2
+widget_hover = "#665c54"        # bg3
+widget_active = "#7c6f64"       # bg4
+icon = "#bdae93"                # fg3
+on_accent = "#282828"           # bg0
+conn_swatch = [
+    "#7c6f64",   # bg4
+    "#fb4934",   # red
+    "#fe8019",   # orange
+    "#fabd2f",   # yellow
+    "#b8bb26",   # green
+    "#83a598",   # blue
+    "#d3869b",   # purple
+]
+# bg0_h + color 20%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#492825",
+    "#4a331f",
+    "#493f24",
+    "#3c3f22",
+    "#313b39",
+    "#413439",
+]

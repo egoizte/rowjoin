@@ -1,0 +1,125 @@
+# Atom One (https://github.com/atom/atom, MIT): light is One Light, dark is One Dark.
+# Colors are Less variables from one-*-syntax/colors.less and one-*-ui (hsl converted to hex), their names are in the comments;
+# "X + Y N%" is a mix of X with color Y for soft fills (One has no ready-made ones).
+# The theme file format is described in README.md, section "Themes".
+
+name = "AtomOne"
+label = "Atom One"
+
+[light]
+label = "One Light"
+panel = "#eaeaeb"               # level-3
+editor = "#fafafa"              # syntax-bg
+border = "#dbdbdc"              # base-border
+input_border = "#c6c7c9"        # base-border + mono-3 35%
+text = "#383a42"                # mono-1
+weak = "#696c77"                # mono-2
+disabled = "#a0a1a7"            # mono-3
+gutter = "#9d9d9f"              # syntax-gutter
+hover = "#dbdbdc"               # background-color-selected
+selection = "#e5e5e6"           # syntax-selection
+accent = "#526fff"              # syntax-accent
+caret_line = "#f0f0f1"          # syntax-cursor-line
+stmt_box = "#bfc9fc"            # syntax-bg + accent 35%
+grid_line = "#e5e5e6"           # syntax-selection
+row_sel = "#eef0fa"             # syntax-bg + accent 7%
+cell_sel = "#d8defb"            # result-marker (accent 20%)
+grid_header = "#eaeaeb"         # level-3
+cell_changed = "#ddf0e1"        # syntax-bg + color-added 14%
+cell_deleted = "#fbdede"        # syntax-bg + color-removed 12%
+find_match = "#f7dda7"          # syntax-bg + color-modified 35%
+green = "#50a14f"               # hue-4
+red = "#ca1243"                 # hue-5-2
+orange = "#b76b01"              # hue-6
+blue = "#4078f2"                # hue-2
+violet = "#a626a4"              # hue-3
+kw = "#a626a4"                  # hue-3: keywords
+string = "#50a14f"              # hue-4: strings
+number = "#b76b01"              # hue-6: constants
+comment = "#a0a1a7"             # mono-3: comments
+func = "#4078f2"                # hue-2: functions
+ident = "#383a42"               # mono-1
+qident = "#e45649"              # hue-5: variables
+widget = "#d3d4d5"              # syntax-guide
+widget_hover = "#b8b8ba"        # syntax-guide + syntax-gutter 50%
+widget_active = "#9d9d9f"       # syntax-gutter
+icon = "#696c77"                # mono-2
+on_accent = "#ffffff"           # white
+conn_swatch = [
+    "#a0a1a7",   # mono-3
+    "#ca1243",   # hue-5-2
+    "#e45649",   # hue-5
+    "#cb7701",   # hue-6-2
+    "#50a14f",   # hue-4
+    "#4078f2",   # hue-2
+    "#a626a4",   # hue-3
+]
+# level-3 + color 14%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#e6ccd3",
+    "#e9d5d4",
+    "#e6daca",
+    "#d4e0d5",
+    "#d2daec",
+    "#e0cfe1",
+]
+
+[dark]
+label = "One Dark"
+panel = "#21252b"               # level-3
+editor = "#282c34"              # syntax-bg
+border = "#181a1f"              # base-border
+input_border = "#3e4451"        # syntax-selection
+text = "#abb2bf"                # mono-1
+weak = "#828997"                # mono-2
+disabled = "#5c6370"            # mono-3
+gutter = "#636d83"              # syntax-gutter
+hover = "#3a3f4b"               # background-color-selected
+selection = "#3e4451"           # syntax-selection
+accent = "#528bff"              # syntax-accent
+caret_line = "#2d323c"          # syntax-cursor-line
+stmt_box = "#395285"            # syntax-bg + accent 40%
+grid_line = "#3c4049"           # syntax-guide
+row_sel = "#2c3648"             # syntax-bg + accent 10%
+cell_sel = "#324365"            # result-marker (accent 24%)
+grid_header = "#21252b"         # level-3
+cell_changed = "#3c4740"        # syntax-bg + hue-4 18%
+cell_deleted = "#4d3941"        # syntax-bg + hue-5 20%
+find_match = "#46443f"          # syntax-bg + hue-6-2 16%: no stronger, the text would not keep 4.5:1
+green = "#98c379"               # hue-4
+red = "#e06c75"                 # hue-5
+orange = "#d19a66"              # hue-6
+blue = "#61afef"                # hue-2
+violet = "#c678dd"              # hue-3
+kw = "#c678dd"                  # hue-3: keywords
+string = "#98c379"              # hue-4: strings
+number = "#d19a66"              # hue-6: constants
+comment = "#5c6370"             # mono-3: comments
+func = "#61afef"                # hue-2: functions
+ident = "#abb2bf"               # mono-1
+qident = "#e06c75"              # hue-5: variables
+widget = "#3e4451"              # syntax-selection
+widget_hover = "#4d5460"        # syntax-selection + mono-3 50%
+widget_active = "#5c6370"       # mono-3
+icon = "#9da5b4"                # ui text-color
+on_accent = "#ffffff"           # white
+conn_swatch = [
+    "#5c6370",   # mono-3
+    "#e06c75",   # hue-5
+    "#d19a66",   # hue-6
+    "#e5c07b",   # hue-6-2
+    "#98c379",   # hue-4
+    "#61afef",   # hue-2
+    "#c678dd",   # hue-3
+]
+# level-3 + color 20%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#47333a",
+    "#443c37",
+    "#48443b",
+    "#39453b",
+    "#2e4152",
+    "#42364f",
+]

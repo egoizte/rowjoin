@@ -1,0 +1,124 @@
+# Rosé Pine (https://rosepinetheme.com): light is Dawn, dark is the main variant (main).
+# Colors come from rose-pine/rose-pine-palette; roles per its description: selection is highlight med,
+# cursor line is highlight low, comments are muted.
+# The theme file format is described in README.md, section "Themes".
+
+name = "RosePine"
+label = "Rosé Pine"
+
+[light]
+label = "Dawn"
+panel = "#fffaf3"               # surface
+editor = "#faf4ed"              # base
+border = "#dfdad9"              # highlight_med
+input_border = "#cecacd"        # highlight_high
+text = "#464261"                # text
+weak = "#797593"                # subtle
+disabled = "#9893a5"            # muted
+gutter = "#9893a5"              # muted
+hover = "#f2e9e1"               # overlay
+selection = "#dfdad9"           # highlight_med
+accent = "#907aa9"              # iris
+caret_line = "#f4ede8"          # highlight_low
+stmt_box = "#cabdce"            # base + iris 45%
+grid_line = "#dfdad9"           # highlight_med
+row_sel = "#f3ebe8"             # base + iris 7%
+cell_sel = "#ded4db"            # base + iris 26%
+grid_header = "#fffaf3"         # surface
+cell_changed = "#e0e5e1"        # base + foam 16%
+cell_deleted = "#f0e0dd"        # editor + red 14%
+find_match = "#f4d6ac"          # editor + yellow 35%
+green = "#286983"               # pine
+red = "#b4637a"                 # love
+orange = "#ea9d34"              # gold
+blue = "#56949f"                # foam
+violet = "#907aa9"              # iris
+kw = "#286983"                  # pine
+string = "#ea9d34"              # gold
+number = "#907aa9"              # iris
+comment = "#9893a5"             # muted
+func = "#d7827e"                # rose
+ident = "#464261"               # text
+qident = "#56949f"              # foam
+widget = "#dfdad9"              # highlight_med
+widget_hover = "#cecacd"        # highlight_high
+widget_active = "#9893a5"       # muted
+icon = "#797593"                # subtle
+on_accent = "#faf4ed"           # base
+conn_swatch = [
+    "#9893a5",   # muted
+    "#b4637a",   # love
+    "#d7827e",   # rose
+    "#ea9d34",   # gold
+    "#286983",   # pine
+    "#56949f",   # foam
+    "#907aa9",   # iris
+]
+# surface + color 14%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#f5e5e2",
+    "#f9e9e3",
+    "#fcedd8",
+    "#e1e6e3",
+    "#e7ece7",
+    "#efe8e9",
+]
+
+[dark]
+panel = "#1f1d2e"               # surface
+editor = "#191724"              # base
+border = "#403d52"              # highlight_med
+input_border = "#524f67"        # highlight_high
+text = "#e0def4"                # text
+weak = "#908caa"                # subtle
+disabled = "#6e6a86"            # muted
+gutter = "#6e6a86"              # muted
+hover = "#26233a"               # overlay
+selection = "#403d52"           # highlight_med
+accent = "#c4a7e7"              # iris
+caret_line = "#21202e"          # highlight_low
+stmt_box = "#5d5172"            # base + iris 40%
+grid_line = "#26233a"           # overlay
+row_sel = "#2c2739"             # base + iris 11%
+cell_sel = "#493f5b"            # base + iris 28%
+grid_header = "#1f1d2e"         # surface
+cell_changed = "#313844"        # base + foam 18%
+cell_deleted = "#43293a"        # editor + red 20%
+find_match = "#5b4a3d"          # editor + yellow 30%
+green = "#31748f"               # pine
+red = "#eb6f92"                 # love
+orange = "#f6c177"              # gold
+blue = "#9ccfd8"                # foam
+violet = "#c4a7e7"              # iris
+kw = "#31748f"                  # pine
+string = "#f6c177"              # gold
+number = "#c4a7e7"              # iris
+comment = "#6e6a86"             # muted
+func = "#ebbcba"                # rose
+ident = "#e0def4"               # text
+qident = "#9ccfd8"              # foam
+widget = "#403d52"              # highlight_med
+widget_hover = "#524f67"        # highlight_high
+widget_active = "#6e6a86"       # muted
+icon = "#908caa"                # subtle
+on_accent = "#191724"           # base
+conn_swatch = [
+    "#6e6a86",   # muted
+    "#eb6f92",   # love
+    "#ebbcba",   # rose
+    "#f6c177",   # gold
+    "#31748f",   # pine
+    "#9ccfd8",   # foam
+    "#c4a7e7",   # iris
+]
+# surface + color 20%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#482d42",
+    "#483d4a",
+    "#4a3e3d",
+    "#232e41",
+    "#384150",
+    "#403953",
+]

@@ -1,0 +1,3 @@
+# Project style: long lines, structs and call chains on one line while they fit.
+max_width = 150
+use_small_heuristics = "Max"

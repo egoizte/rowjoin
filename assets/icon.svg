@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 160 160">
+  <title>RowJoin</title>
+  <!-- Source of the RowJoin icon: icon.ico and icon-256.png are rendered from this file -->
+  <defs>
+    <clipPath id="top"><rect x="50" y="0" width="60" height="80"/></clipPath>
+    <clipPath id="bottom"><rect x="50" y="80" width="60" height="80"/></clipPath>
+    <mask id="gap-right" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160">
+      <rect width="160" height="160" fill="#fff"/>
+      <path d="M18 34 L18 126 L124 80 Z M31 53.81 L31 106.19 L91.34 80 Z" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="5" stroke-linejoin="round" clip-path="url(#top)"/>
+    </mask>
+    <mask id="gap-left" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160">
+      <rect width="160" height="160" fill="#fff"/>
+      <path d="M142 34 L142 126 L36 80 Z M129 53.81 L129 106.19 L68.66 80 Z" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="5" stroke-linejoin="round" clip-path="url(#bottom)"/>
+    </mask>
+    <g id="right">
+      <path d="M142 34 L142 126 L129 106.19 L129 53.81 Z" fill="#a593f2"/>
+      <path d="M142 34 L36 80 L68.66 80 L129 53.81 Z" fill="#c0b2f6"/>
+      <path d="M142 126 L36 80 L68.66 80 L129 106.19 Z" fill="#8a74ec"/>
+    </g>
+  </defs>
+  <use href="#right" xlink:href="#right" mask="url(#gap-right)"/>
+  <g mask="url(#gap-left)">
+    <path d="M18 34 L18 126 L31 106.19 L31 53.81 Z" fill="#5b3fcc"/>
+    <path d="M18 34 L124 80 L91.34 80 L31 53.81 Z" fill="#6d52e0"/>
+    <path d="M18 126 L124 80 L91.34 80 L31 106.19 Z" fill="#4329a0"/>
+  </g>
+  <use href="#right" xlink:href="#right" clip-path="url(#bottom)"/>
+</svg>

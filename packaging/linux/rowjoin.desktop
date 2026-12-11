@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=RowJoin
+GenericName=Database Client
+GenericName[ru]=Клиент баз данных
+Comment=Work with PostgreSQL, MySQL, MariaDB and SQLite databases
+Comment[ru]=Работа с базами данных PostgreSQL, MySQL, MariaDB и SQLite
+Exec=rowjoin %f
+Icon=rowjoin
+Terminal=false
+Categories=Development;Database;
+MimeType=application/vnd.sqlite3;
+StartupWMClass=RowJoin

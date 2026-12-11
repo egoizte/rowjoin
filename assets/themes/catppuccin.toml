@@ -1,0 +1,124 @@
+# Catppuccin (https://catppuccin.com/palette): light is Latte, dark is Frappé.
+# The comments hold the palette color names; "base + X" is a mix of the background with color X
+# for soft fills (selection, connection tints).
+# The theme file format is described in README.md, section "Themes".
+
+name = "Catppuccin"
+
+[light]
+label = "Latte"
+panel = "#e6e9ef"               # mantle
+editor = "#eff1f5"              # base
+border = "#ccd0da"              # surface0
+input_border = "#bcc0cc"        # surface1
+text = "#4c4f69"                # text
+weak = "#7c7f93"                # overlay2
+disabled = "#9ca0b0"            # overlay0
+gutter = "#acb0be"              # surface2
+hover = "#ccd0da"               # surface0
+selection = "#c9d8f5"           # base + blue 18%
+accent = "#1e66f5"              # blue
+caret_line = "#e9ecf5"          # base + lavender 5%
+stmt_box = "#b7c1f9"            # base + lavender 45%
+grid_line = "#dce0e8"           # crust
+row_sel = "#e0e7f5"             # base + blue 7%
+cell_sel = "#b9cdf5"            # base + blue 26%
+grid_header = "#e6e9ef"         # mantle
+cell_changed = "#d3e4d5"        # base + green 16%
+cell_deleted = "#ebd1db"        # editor + red 14%
+find_match = "#e9cba3"          # editor + yellow 38%
+green = "#40a02b"               # green
+red = "#d20f39"                 # red
+orange = "#df8e1d"              # yellow
+blue = "#1e66f5"                # blue
+violet = "#8839ef"              # mauve
+kw = "#8839ef"                  # mauve
+string = "#40a02b"              # green
+number = "#fe640b"              # peach
+comment = "#8c8fa1"             # overlay1
+func = "#1e66f5"                # blue
+ident = "#4c4f69"               # text
+qident = "#ea76cb"              # pink
+widget = "#bcc0cc"              # surface1
+widget_hover = "#acb0be"        # surface2
+widget_active = "#9ca0b0"       # overlay0
+icon = "#6c6f85"                # subtext0
+on_accent = "#eff1f5"           # base
+conn_swatch = [
+    "#acb0be",   # surface2
+    "#d20f39",   # red
+    "#fe640b",   # peach
+    "#df8e1d",   # yellow
+    "#40a02b",   # green
+    "#1e66f5",   # blue
+    "#8839ef",   # mauve
+]
+# mantle + color 14%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#e3cad6",
+    "#e9d6cf",
+    "#e5dcd2",
+    "#cfdfd4",
+    "#cad7f0",
+    "#d9d0ef",
+]
+
+[dark]
+label = "Frappé"
+panel = "#292c3c"               # mantle
+editor = "#303446"              # base
+border = "#414559"              # surface0
+input_border = "#51576d"        # surface1
+text = "#c6d0f5"                # text
+weak = "#838ba7"                # overlay1
+disabled = "#626880"            # surface2
+gutter = "#626880"              # surface2
+hover = "#414559"               # surface0
+selection = "#4a5575"           # base + blue 28%
+accent = "#8caaee"              # blue
+caret_line = "#373b4f"          # base + lavender 5%
+stmt_box = "#676a8a"            # base + lavender 40%
+grid_line = "#414559"           # surface0
+row_sel = "#3a4158"             # base + blue 11%
+cell_sel = "#4a5575"            # base + blue 28%
+grid_header = "#292c3c"         # mantle
+cell_changed = "#455052"        # base + green 18%
+cell_deleted = "#554452"        # editor + red 20%
+find_match = "#5d5958"          # editor + yellow 25%
+green = "#a6d189"               # green
+red = "#e78284"                 # red
+orange = "#e5c890"              # yellow
+blue = "#8caaee"                # blue
+violet = "#ca9ee6"              # mauve
+kw = "#ca9ee6"                  # mauve
+string = "#a6d189"              # green
+number = "#ef9f76"              # peach
+comment = "#838ba7"             # overlay1
+func = "#8caaee"                # blue
+ident = "#c6d0f5"               # text
+qident = "#f4b8e4"              # pink
+widget = "#51576d"              # surface1
+widget_hover = "#626880"        # surface2
+widget_active = "#737994"       # overlay0
+icon = "#b5bfe2"                # subtext1
+on_accent = "#232634"           # crust
+conn_swatch = [
+    "#626880",   # surface2
+    "#e78284",   # red
+    "#ef9f76",   # peach
+    "#e5c890",   # yellow
+    "#a6d189",   # green
+    "#8caaee",   # blue
+    "#ca9ee6",   # mauve
+]
+# mantle + color 20%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#4f3d4a",
+    "#514348",
+    "#4f4b4d",
+    "#424d4b",
+    "#3d4560",
+    "#49435e",
+]

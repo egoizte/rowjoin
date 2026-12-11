@@ -1,0 +1,103 @@
+# Test databases for RowJoin.
+# Start:  docker compose -f docker/compose.yaml up -d
+# Reset:  docker compose -f docker/compose.yaml down -v   (deletes the data; the scripts run again on the next up)
+# MySQL 5.7 on demand:  docker compose -f docker/compose.yaml --profile legacy up -d
+#
+# Ports are open on 127.0.0.1 only. Logins and passwords are for testing, described in docker/README.md.
+
+name: rowjoin-test
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: rowjoin-postgres
+    environment:
+      POSTGRES_USER: rowjoin
+      POSTGRES_PASSWORD: rowjoin
+      POSTGRES_DB: rowjoin_test
+    # SSL on the self-signed certificate from the image — to check the Disabled / Prefer / Require modes.
+    command:
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem
+      - -c
+      - ssl_key_file=/etc/ssl/private/ssl-cert-snakeoil.key
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./postgres:/docker-entrypoint-initdb.d:ro
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rowjoin -d rowjoin_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  mysql:
+    image: mysql:8.4
+    container_name: rowjoin-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rowjoin_root
+      MYSQL_DATABASE: rowjoin_test
+      MYSQL_USER: rowjoin
+      MYSQL_PASSWORD: rowjoin
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "127.0.0.1:3309:3306"
+    volumes:
+      - ./mysql:/docker-entrypoint-initdb.d:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -prowjoin_root --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  mariadb:
+    image: mariadb:11.8
+    container_name: rowjoin-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: rowjoin_root
+      MARIADB_DATABASE: rowjoin_test
+      MARIADB_USER: rowjoin
+      MARIADB_PASSWORD: rowjoin
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - ./mysql:/docker-entrypoint-initdb.d:ro
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  # Old server: a different information_schema format, mysql_native_password, no CTEs or window functions.
+  mysql57:
+    image: mysql:5.7.22
+    container_name: rowjoin-mysql57
+    profiles: ["legacy"]
+    environment:
+      MYSQL_ROOT_PASSWORD: rowjoin_root
+      MYSQL_DATABASE: rowjoin_test
+      MYSQL_USER: rowjoin
+      MYSQL_PASSWORD: rowjoin
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - ./mysql:/docker-entrypoint-initdb.d:ro
+      - mysql57-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -prowjoin_root --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+volumes:
+  pg-data:
+  mysql-data:
+  mariadb-data:
+  mysql57-data:

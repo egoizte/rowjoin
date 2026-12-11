@@ -1,0 +1,122 @@
+# Nord (https://www.nordtheme.com). nord3_bright (#616e88) is the comment color from the Nord ports.
+# Officially Nord only has a dark theme. The light one is built from the same palette: backgrounds from Snow Storm, text from Polar Night,
+# accent colors are taken darker (same hue and saturation) just enough to stay readable.
+# The theme file format is described in README.md, section "Themes".
+
+name = "Nord"
+
+[light]
+panel = "#e5e9f0"               # nord5
+editor = "#eceff4"              # nord6
+border = "#d8dee9"              # nord4
+input_border = "#a7aebd"        # nord4 + nord3 35%
+text = "#2e3440"                # nord0
+weak = "#4c566a"                # nord3
+disabled = "#929aaa"            # nord4 + nord3 50%
+gutter = "#929aaa"              # nord4 + nord3 50%
+hover = "#d8dee9"               # nord4
+selection = "#d2dbe7"           # nord6 + nord10 18%
+accent = "#5e81ac"              # nord10
+caret_line = "#e5e9f0"          # nord5
+stmt_box = "#bcccdd"            # nord6 + nord9 45%
+grid_line = "#d8dee9"           # nord4
+row_sel = "#e2e7ef"             # nord6 + nord10 7%
+cell_sel = "#c7d2e1"            # nord6 + nord10 26%
+grid_header = "#e5e9f0"         # nord5
+cell_changed = "#d6e0d5"        # nord6 + nord14 30%
+cell_deleted = "#e6dbe1"        # editor + red 14%
+find_match = "#ece1cc"          # editor + yellow 38%
+green = "#6e8f51"               # nord14 darker, up to 3.0:1 contrast
+red = "#bf616a"                 # nord11
+orange = "#c66d51"              # nord12 darker, up to 3.0:1 contrast
+blue = "#5e81ac"                # nord10
+violet = "#a5779c"              # nord15 darker, up to 3.0:1 contrast
+kw = "#4e6f97"                  # nord10 darker, up to 4.5:1 contrast
+string = "#597442"              # nord14 darker, up to 4.5:1 contrast
+number = "#8b5c83"              # nord15 darker, up to 4.5:1 contrast
+comment = "#616e88"             # nord3_bright
+func = "#357385"                # nord8 darker, up to 4.5:1 contrast
+ident = "#2e3440"               # nord0
+qident = "#457473"              # nord7 darker, up to 4.5:1 contrast
+widget = "#bcc3d0"              # nord4 + nord3 20%
+widget_hover = "#a0a8b6"        # nord4 + nord3 40%
+widget_active = "#616e88"       # nord3_bright
+icon = "#4c566a"                # nord3
+on_accent = "#eceff4"           # nord6
+conn_swatch = [
+    "#616e88",   # nord3_bright
+    "#bf616a",   # nord11
+    "#d08770",   # nord12
+    "#ebcb8b",   # nord13
+    "#a3be8c",   # nord14
+    "#5e81ac",   # nord10
+    "#b48ead",   # nord15
+]
+# nord5 + color 14%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#e0d6dd",
+    "#e2dbde",
+    "#e6e5e2",
+    "#dce3e2",
+    "#d2dae6",
+    "#dedce7",
+]
+
+[dark]
+panel = "#3b4252"               # nord1
+editor = "#2e3440"              # nord0
+border = "#434c5e"              # nord2
+input_border = "#4c566a"        # nord3
+text = "#d8dee9"                # nord4
+weak = "#99a1b0"                # nord4 + nord3 45%
+disabled = "#616e88"            # nord3_bright
+gutter = "#616e88"              # nord3_bright
+hover = "#434c5e"               # nord2
+selection = "#475b68"           # nord0 + nord8 28%
+accent = "#88c0d0"              # nord8
+caret_line = "#3b4252"          # nord1
+stmt_box = "#4f6074"            # nord0 + nord9 40%
+grid_line = "#3b4252"           # nord1
+row_sel = "#384350"             # nord0 + nord8 11%
+cell_sel = "#475b68"            # nord0 + nord8 28%
+grid_header = "#3b4252"         # nord1
+cell_changed = "#434d4e"        # nord0 + nord14 18%
+cell_deleted = "#4b3d48"        # editor + red 20%
+find_match = "#595751"          # editor + yellow 23%
+green = "#a3be8c"               # nord14
+red = "#bf616a"                 # nord11
+orange = "#d08770"              # nord12
+blue = "#81a1c1"                # nord9
+violet = "#b48ead"              # nord15
+kw = "#81a1c1"                  # nord9
+string = "#a3be8c"              # nord14
+number = "#b48ead"              # nord15
+comment = "#616e88"             # nord3_bright
+func = "#88c0d0"                # nord8
+ident = "#d8dee9"               # nord4
+qident = "#8fbcbb"              # nord7
+widget = "#434c5e"              # nord2
+widget_hover = "#4c566a"        # nord3
+widget_active = "#616e88"       # nord3_bright
+icon = "#aeb5c3"                # nord4 + nord3 30%
+on_accent = "#2e3440"           # nord0
+conn_swatch = [
+    "#616e88",   # nord3_bright
+    "#bf616a",   # nord11
+    "#d08770",   # nord12
+    "#ebcb8b",   # nord13
+    "#a3be8c",   # nord14
+    "#5e81ac",   # nord10
+    "#b48ead",   # nord15
+]
+# nord1 + color 20%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#554857",
+    "#595058",
+    "#5e5d5d",
+    "#505b5e",
+    "#424f64",
+    "#535164",
+]

@@ -1,0 +1,125 @@
+# Tokyo Night (https://github.com/folke/tokyonight.nvim): light is Day, dark is Night.
+# Selection, cursor line and statement box are bg_visual, bg_highlight and blue0, as in the original.
+# Day text is slightly darkened: the original #3760bf does not reach 4.5:1 contrast on the panel background.
+# The theme file format is described in README.md, section "Themes".
+
+name = "TokyoNight"
+label = "Tokyo Night"
+
+[light]
+label = "Day"
+panel = "#d0d5e3"               # bg_dark
+editor = "#e1e2e7"              # bg
+border = "#c4c8da"              # bg_highlight
+input_border = "#a8aecb"        # fg_gutter
+text = "#3358b0"                # fg darker, up to 4.5:1 contrast
+weak = "#68709a"                # dark5
+disabled = "#8990b3"            # dark3
+gutter = "#8990b3"              # dark3
+hover = "#c4c8da"               # bg_highlight
+selection = "#b7c1e3"           # bg_visual
+accent = "#2e7de9"              # blue
+caret_line = "#c4c8da"          # bg_highlight
+stmt_box = "#7890dd"            # blue0
+grid_line = "#c4c8da"           # bg_highlight
+row_sel = "#d4dbe7"             # bg + blue 7%
+cell_sel = "#b2c8e8"            # bg + blue 26%
+grid_header = "#d0d5e3"         # bg_dark
+cell_changed = "#cbd1cb"        # bg + green 16%
+cell_deleted = "#e4c8d5"        # editor + red 14%
+find_match = "#e1d5c7"          # editor + yellow 25%
+green = "#587539"               # green
+red = "#f52a65"                 # red
+orange = "#b15c00"              # orange
+blue = "#2e7de9"                # blue
+violet = "#9854f1"              # magenta
+kw = "#9854f1"                  # magenta
+string = "#587539"              # green
+number = "#b15c00"              # orange
+comment = "#848cb5"             # comment
+func = "#2e7de9"                # blue
+ident = "#3358b0"               # fg darker, up to 4.5:1 contrast
+qident = "#387068"              # green1
+widget = "#a8aecb"              # fg_gutter
+widget_hover = "#8990b3"        # dark3
+widget_active = "#68709a"       # dark5
+icon = "#6172b0"                # fg_dark
+on_accent = "#e1e2e7"           # bg
+conn_swatch = [
+    "#8990b3",   # dark3
+    "#f52a65",   # red
+    "#b15c00",   # orange
+    "#8c6c3e",   # yellow
+    "#587539",   # green
+    "#2e7de9",   # blue
+    "#9854f1",   # magenta
+]
+# bg_dark + color 14%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#d5bdd1",
+    "#ccc4c3",
+    "#c6c6cc",
+    "#bfc8cb",
+    "#b9c9e4",
+    "#c8c3e5",
+]
+
+[dark]
+label = "Night"
+panel = "#16161e"               # bg_dark
+editor = "#1a1b26"              # bg
+border = "#292e42"              # bg_highlight
+input_border = "#3b4261"        # fg_gutter
+text = "#c0caf5"                # fg
+weak = "#737aa2"                # dark5
+disabled = "#545c7e"            # dark3
+gutter = "#545c7e"              # dark3
+hover = "#292e42"               # bg_highlight
+selection = "#283457"           # bg_visual
+accent = "#7aa2f7"              # blue
+caret_line = "#292e42"          # bg_highlight
+stmt_box = "#3d59a1"            # blue0
+grid_line = "#292e42"           # bg_highlight
+row_sel = "#252a3d"             # bg + blue 11%
+cell_sel = "#354161"            # bg + blue 28%
+grid_header = "#16161e"         # bg_dark
+cell_changed = "#323b32"        # bg + green 18%
+cell_deleted = "#462d3b"        # editor + red 20%
+find_match = "#55473a"          # editor + yellow 30%
+green = "#9ece6a"               # green
+red = "#f7768e"                 # red
+orange = "#ff9e64"              # orange
+blue = "#7aa2f7"                # blue
+violet = "#bb9af7"              # magenta
+kw = "#bb9af7"                  # magenta
+string = "#9ece6a"              # green
+number = "#ff9e64"              # orange
+comment = "#565f89"             # comment
+func = "#7aa2f7"                # blue
+ident = "#c0caf5"               # fg
+qident = "#73daca"              # green1
+widget = "#3b4261"              # fg_gutter
+widget_hover = "#545c7e"        # dark3
+widget_active = "#737aa2"       # dark5
+icon = "#a9b1d6"                # fg_dark
+on_accent = "#16161e"           # bg_dark
+conn_swatch = [
+    "#545c7e",   # dark3
+    "#f7768e",   # red
+    "#ff9e64",   # orange
+    "#e0af68",   # yellow
+    "#9ece6a",   # green
+    "#7aa2f7",   # blue
+    "#bb9af7",   # magenta
+]
+# bg_dark + color 20%
+conn_tint = [
+    "#00000000", # "no color" — not used
+    "#432934",
+    "#45312c",
+    "#3e352d",
+    "#313b2d",
+    "#2a3249",
+    "#373049",
+]

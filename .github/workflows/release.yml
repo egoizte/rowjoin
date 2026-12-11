@@ -1,0 +1,158 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  # A manual run builds everything and keeps the files as workflow artifacts, without creating a release
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        name: Check the version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match version $version in Cargo.toml"
+              exit 1
+            fi
+            if ! grep -q "^## \[$version\]" CHANGELOG.md; then
+              echo "::error::CHANGELOG.md has no section for $version"
+              exit 1
+            fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  linux:
+    name: Linux x86_64
+    needs: version
+    runs-on: ubuntu-latest
+    # The oldest supported glibc and OpenSSL 3: the binary and the .deb run on Ubuntu 22.04+ and Debian 12+
+    container: ubuntu:22.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl git libssl-dev pkg-config
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@cargo-deb
+      - name: Build
+        run: cargo build --release --locked
+      - name: Package
+        run: |
+          mkdir -p dist pkg
+          cp target/release/rowjoin LICENSE README.md pkg/
+          tar -czf "dist/rowjoin-${VERSION}-linux-x86_64.tar.gz" -C pkg rowjoin LICENSE README.md
+          cargo deb --no-build --deb-version "$VERSION"
+          cp target/debian/*.deb dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rowjoin-linux-x86_64
+          path: dist/*
+          if-no-files-found: error
+
+  windows:
+    name: Windows x86_64
+    needs: version
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release --locked
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path target/release/rowjoin.exe, LICENSE, README.md `
+            -DestinationPath "dist/rowjoin-$env:VERSION-windows-x86_64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rowjoin-windows-x86_64
+          path: dist/*
+          if-no-files-found: error
+
+  macos:
+    name: macOS aarch64
+    needs: version
+    runs-on: macos-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release --locked
+      - name: Package
+        run: |
+          mkdir -p dist pkg
+          cp target/release/rowjoin LICENSE README.md pkg/
+          tar -czf "dist/rowjoin-${VERSION}-macos-aarch64.tar.gz" -C pkg rowjoin LICENSE README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rowjoin-macos-aarch64
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Draft release
+    needs: [version, linux, windows, macos]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Generate checksums
+        run: |
+          cd dist
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\n' | sort | xargs -r sha256sum > SHA256SUMS
+      - name: Write release notes
+        run: |
+          # The CHANGELOG.md section of this version (up to the next heading or the link list at the end), then the
+          # install notes. GitHub keeps line breaks in release notes, so every item is one line.
+          awk -v heading="## [$VERSION]" '
+            /^## \[/ || /^\[[^]]+\]: / { if (found) exit }
+            found && (NF || started) { print; started = 1 }
+            index($0, heading) == 1 { found = 1 }
+          ' CHANGELOG.md > notes.md
+          cat >> notes.md <<'EOF'
+          ### Install
+
+          - **Linux:** the `.deb` package for Debian 12+ and Ubuntu 22.04+ (`sudo apt install ./rowjoin_*_amd64.deb`), or the `.tar.gz` with a standalone binary (needs OpenSSL 3).
+          - **Windows:** unzip and run `rowjoin.exe`. The build is not signed, so SmartScreen may warn: choose **More info → Run anyway**.
+          - **macOS (Apple Silicon):** the build is not signed or notarized. After unpacking, run `xattr -d com.apple.quarantine rowjoin` once, or allow it in **System Settings → Privacy & Security → Open Anyway**.
+
+          `SHA256SUMS` lists the checksums of all files.
+          EOF
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: RowJoin ${{ env.VERSION }}
+          body_path: notes.md
+          files: dist/*
+          draft: true
